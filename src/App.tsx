@@ -19,6 +19,7 @@ function App() {
             <ExpenseTotal />
           </div>
         </div>
+        <h3 className="mt-3"></h3>
       </div>
     </>
   )
