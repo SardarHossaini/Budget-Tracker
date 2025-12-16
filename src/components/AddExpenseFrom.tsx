@@ -6,8 +6,8 @@ function AddExpenseFrom() {
   const [name, setName] = useState<string>('' as string)
   const [cost, setCost] = useState<string>('' as string)
 
-  const onSubmit = (event) => {
-    event.preventDefault()
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
     const expense = {
       id: Date.now(),
       name: name,
@@ -19,7 +19,7 @@ function AddExpenseFrom() {
     })
   }
   return (
-    <form onSubmit={onSubmit}>
+    <form onSubmit={(e) => onSubmit(e)}>
       <div className="row">
         <div className="col-sm">
           <label htmlFor="name">Name</label>

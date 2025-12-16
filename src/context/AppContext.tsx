@@ -13,8 +13,13 @@ type InitialState = {
 type AppProviderType = {
   children: React.ReactNode
 }
+type ActionType = {
+  type: 'ADD_EXPENSE' | 'DELETE_EXPENSE'
+  payload: number
+}
 
-const AppReducer = (state, action) => {
+
+function AppReducer(state: InitialState, action: ActionType){
   switch (action.type) {
     case 'ADD_EXPENSE':
       return {
