@@ -1,5 +1,7 @@
 import 'bootstrap/dist/css/bootstrap.min.css'
 import Budget from './components/Budget'
+import Remaining from './components/Remaining'
+import ExpenseTotal from './components/ExpenseTotal'
 
 function App() {
   return (
@@ -9,6 +11,12 @@ function App() {
         <div className="row mt-3">
           <div className="col-sm">
             <Budget />
+          </div>
+          <div className="col-sm">
+            <Remaining />
+          </div>
+          <div className="col-sm">
+            <ExpenseTotal />
           </div>
         </div>
       </div>
