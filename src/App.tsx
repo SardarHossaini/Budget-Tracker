@@ -1,14 +1,17 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import Home from './pages/Home'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import Budget from './components/Budget'
 
 function App() {
   return (
     <>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-      </BrowserRouter>
+      <div className="container">
+        <h1 className="mt-3">My Budget Planner</h1>
+        <div className="row mt-3">
+          <div className="col-sm">
+            <Budget />
+          </div>
+        </div>
+      </div>
     </>
   )
 }
