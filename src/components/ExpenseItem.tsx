@@ -13,10 +13,10 @@ function ExpenseItem({ expense }: Expense) {
     <li className="list-group-item d-flex justify-content-between align-items-center">
       {expense.name}
       <div>
-        <span className='badge badge-primary badge-pill mr-3'>
+        <span className="badge bg-primary rounded-pill me-3">
           ${expense.cost}
-          <button>delete</button>
         </span>
+        <button className="btn btn-danger">delete</button>
       </div>
     </li>
   )
