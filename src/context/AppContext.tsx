@@ -1,43 +1,48 @@
-import { createContext, useReducer } from "react"
-import Budget from "../components/Budget"
+import { createContext, useReducer } from 'react'
+import Budget from '../components/Budget'
 
-type InitialState={
-  budget:number,
-  expenses:{
-    id:number,
-    name:string,
-    cost:number
+type InitialState = {
+  budget: number
+  expenses: {
+    id: number
+    name: string
+    cost: number
   }[]
 }
 
-type AppProviderType={
-  children:React.ReactNode
+type AppProviderType = {
+  children: React.ReactNode
 }
 
-const AppReducer=(state,action)=>[
-  switch(action.type){
-
+const AppReducer = (state, action) => {
+  switch (action.type) {
+    default:
+      return state
   }
-]
-
-const initialState:InitialState={
-  budget:2000,
-  expenses:[
-    {id:12,name:"shopping",cost:40},
-    {id:13,name:"holiday",cost:400},
-  ]
 }
 
+const initialState: InitialState = {
+  budget: 1000,
+  expenses: [
+    { id: 1, name: 'shopping', cost: 40 },
+    { id: 2, name: 'holiday', cost: 400 },
+    { id: 3, name: 'football', cost: 100 },
+  ],
+}
 
-export const AppContext=createContext(null);
+export const AppContext = createContext(null)
 
-export const AppProvider=({children}:AppProviderType)=>{
-  const [state,dispatch]=useReducer(AppReducer, initialState);
+export const AppProvider = ({ children }: AppProviderType) => {
+  const [state, dispatch] = useReducer(AppReducer, initialState)
   return (
-    <AppContext.Provider value={{
-      budget:state.budget,
-      expense: state.expense,
-      dispatch
-    }}>{children}</AppContext.Provider>
+    <AppContext.Provider
+      value={{
+        budget: state.budget,
+        expenses: state.expenses,
+        dispatch,
+      }}
+    >
+      {children}
+    </AppContext.Provider>
   )
 }
