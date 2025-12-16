@@ -1,8 +1,25 @@
-import React from 'react'
+import React, { useContext, useState } from 'react'
+import { AppContext } from '../context/AppContext'
 
 function AddExpenseFrom() {
+  const { dispatch } = useContext(AppContext)
+  const [name, setName] = useState<string>('' as string)
+  const [cost, setCost] = useState<string>('' as string)
+
+  const onSubmit = (event) => {
+    event.preventDefault()
+    const expense = {
+      id: Date.now(),
+      name: name,
+      cost: parseInt(cost),
+    }
+    dispatch({
+      type: 'ADD_EXPENSE',
+      payload: expense,
+    })
+  }
   return (
-    <form action="">
+    <form onSubmit={onSubmit}>
       <div className="row">
         <div className="col-sm">
           <label htmlFor="name">Name</label>
@@ -11,6 +28,8 @@ function AddExpenseFrom() {
             name="name"
             id="name"
             required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             className="form-control"
           />
         </div>
@@ -21,6 +40,8 @@ function AddExpenseFrom() {
             name="cost"
             id="cost"
             required
+            value={cost}
+            onChange={(e) => setCost(e.target.value)}
             className="form-control"
           />
         </div>
