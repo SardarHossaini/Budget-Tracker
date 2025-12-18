@@ -1,5 +1,4 @@
 import { createContext, useReducer } from 'react'
-import Budget from '../components/Budget'
 
 type InitialState = {
   budget: number
@@ -13,13 +12,17 @@ type InitialState = {
 type AppProviderType = {
   children: React.ReactNode
 }
-type ActionType = {
-  type: 'ADD_EXPENSE' | 'DELETE_EXPENSE'
-  payload: number
+type ActionType =
+  | { type: 'ADD_EXPENSE'; payload: { id: number; name: string; cost: number } }
+  | { type: 'DELETE_EXPENSE'; payload: number }
+
+type AppContextType = {
+  budget: number
+  expenses: InitialState['expenses']
+  dispatch: React.Dispatch<ActionType>
 }
 
-
-function AppReducer(state: InitialState, action: ActionType){
+function AppReducer(state: InitialState, action: ActionType) {
   switch (action.type) {
     case 'ADD_EXPENSE':
       return {
@@ -47,7 +50,8 @@ const initialState: InitialState = {
   ],
 }
 
-export const AppContext = createContext(null)
+// eslint-disable-next-line react-refresh/only-export-components
+export const AppContext = createContext<AppContextType | null>(null)
 
 export const AppProvider = ({ children }: AppProviderType) => {
   const [state, dispatch] = useReducer(AppReducer, initialState)

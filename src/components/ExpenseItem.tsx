@@ -10,7 +10,7 @@ type Expense = {
 }
 
 function ExpenseItem({ expense }: Expense) {
-  const { dispatch } = useContext(AppContext)
+  const { dispatch } = useContext(AppContext)!
   const handleDeleteExpense = () => {
     dispatch({
       type: 'DELETE_EXPENSE',

@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react'
 import { AppContext } from '../context/AppContext'
 
 function AddExpenseFrom() {
-  const { dispatch } = useContext(AppContext)
+  const { dispatch } = useContext(AppContext)!
   const [name, setName] = useState<string>('' as string)
   const [cost, setCost] = useState<string>('' as string)
 
